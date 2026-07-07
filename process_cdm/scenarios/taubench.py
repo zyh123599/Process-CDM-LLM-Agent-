@@ -115,13 +115,22 @@ _JSON_TYPES = {
 }
 
 
-def check_args_schema(args_raw: str, schema: dict | None) -> bool:
-    """JSON parses + required present + no unknown params + types match."""
+def _parse_args(args_raw) -> dict | None:
+    """tau-bench stores arguments as a JSON string (gpt-4o runs) or as an
+    already-parsed dict (sonnet runs) — accept both."""
+    if isinstance(args_raw, dict):
+        return args_raw
     try:
         args = json.loads(args_raw)
     except (json.JSONDecodeError, TypeError):
-        return False
-    if not isinstance(args, dict):
+        return None
+    return args if isinstance(args, dict) else None
+
+
+def check_args_schema(args_raw, schema: dict | None) -> bool:
+    """Parses + required present + no unknown params + types match."""
+    args = _parse_args(args_raw)
+    if args is None:
         return False
     if schema is None:                       # unknown tool name
         return False
@@ -156,10 +165,9 @@ def _normalize(v: Any) -> Any:
     return v
 
 
-def matches_gt_action(name: str, args_raw: str, gt_actions: list[dict]) -> bool:
-    try:
-        kwargs = json.loads(args_raw)
-    except (json.JSONDecodeError, TypeError):
+def matches_gt_action(name: str, args_raw, gt_actions: list[dict]) -> bool:
+    kwargs = _parse_args(args_raw)
+    if kwargs is None:
         return False
     target = _normalize(kwargs)
     return any(a.get("name") == name and _normalize(a.get("kwargs", {})) == target
@@ -204,6 +212,9 @@ def convert_entry(entry: dict, domain: str, agent_id: str,
             fn = tc.get("function", {})
             name = fn.get("name", "")
             args_raw = fn.get("arguments", "")
+            parsed = _parse_args(args_raw)
+            args_text = (json.dumps(parsed, sort_keys=True, ensure_ascii=False)
+                         if parsed is not None else str(args_raw))
             reply = results.get(tc.get("id"), "")
 
             signals: dict[str, bool] = {
@@ -221,7 +232,7 @@ def convert_entry(entry: dict, domain: str, agent_id: str,
             steps.append(Step(
                 index=len(steps),
                 action_type="tool_call",
-                text=f"[{domain}] {name}({args_raw})",
+                text=f"[{domain}] {name}({args_text})",
                 q_skills=skills_for(name, retry),
                 y=y,
                 signals=signals,
