@@ -164,9 +164,11 @@ def _eval_methods(arrays: ModelArrays, train_idx: np.ndarray, test_idx: np.ndarr
 
 def run_v1(arrays: ModelArrays, model_cfg: ModelConfig, test_frac: float = 0.2,
            unit: str = "step", seed: int = 0,
-           theta_true: np.ndarray | None = None) -> ExperimentResult:
+           theta_true: np.ndarray | None = None,
+           baselines: list[BaselinePredictor] | None = None) -> ExperimentResult:
     train_idx, test_idx = split_v1(arrays, test_frac, unit, seed)
-    metrics, cdm = _eval_methods(arrays, train_idx, test_idx, model_cfg)
+    metrics, cdm = _eval_methods(arrays, train_idx, test_idx, model_cfg,
+                                 baselines=baselines)
     extra: dict = {"unit": unit, "n_train": len(train_idx), "n_test": len(test_idx)}
     if theta_true is not None:
         theta_est, _ = cdm.theta_summary()
@@ -177,13 +179,15 @@ def run_v1(arrays: ModelArrays, model_cfg: ModelConfig, test_frac: float = 0.2,
 def run_v2(arrays: ModelArrays, model_cfg: ModelConfig,
            n_keep_grid: Sequence[int] = (0, 5, 10, 20),
            new_agent_frac: float = 0.3, seed: int = 0,
-           theta_true: np.ndarray | None = None) -> list[ExperimentResult]:
+           theta_true: np.ndarray | None = None,
+           baselines: list[BaselinePredictor] | None = None) -> list[ExperimentResult]:
     out = []
     for n_keep in n_keep_grid:
         train_idx, test_idx, new_mask = split_v2(arrays, n_keep, new_agent_frac, seed)
         if len(test_idx) == 0:
             continue
-        metrics, cdm = _eval_methods(arrays, train_idx, test_idx, model_cfg)
+        metrics, cdm = _eval_methods(arrays, train_idx, test_idx, model_cfg,
+                                     baselines=baselines)
         extra: dict = {"n_keep_trajs": n_keep, "n_new_agents": int(new_mask.sum()),
                        "n_test": len(test_idx)}
         if theta_true is not None:
@@ -196,10 +200,11 @@ def run_v2(arrays: ModelArrays, model_cfg: ModelConfig,
 
 def run_v3(arrays: ModelArrays, model_cfg: ModelConfig,
            heldout_types: Sequence[str],
-           theta_true: np.ndarray | None = None) -> ExperimentResult:
+           theta_true: np.ndarray | None = None,
+           baselines: list[BaselinePredictor] | None = None) -> ExperimentResult:
     train_idx, test_idx = split_v3(arrays, heldout_types)
     metrics, cdm = _eval_methods(arrays, train_idx, test_idx, model_cfg,
-                                 marginalize_gamma=True)
+                                 marginalize_gamma=True, baselines=baselines)
     extra: dict = {"heldout_types": list(heldout_types), "n_test": len(test_idx)}
     if theta_true is not None:
         theta_est, _ = cdm.theta_summary()

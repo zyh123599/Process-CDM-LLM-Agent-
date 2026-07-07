@@ -79,6 +79,9 @@ def main() -> None:
     ap.add_argument("--ablation", choices=list(ABLATIONS), default="none")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--llm-baseline", action="store_true",
+                    help="append the LLM direct-prediction baseline "
+                         "(needs an OpenAI-compatible API; replies cached)")
     args = ap.parse_args()
     preset = PRESETS[args.preset]
 
@@ -102,13 +105,22 @@ def main() -> None:
     cfg = ModelConfig(svi_steps=preset["svi_steps"], seed=args.seed,
                       ).ablate(**ABLATIONS[args.ablation])
 
+    baselines = None
+    if args.llm_baseline:
+        from process_cdm.diagnosis.baselines import default_baselines
+        from process_cdm.diagnosis.llm_baseline import LLMDirectPredictor
+        baselines = default_baselines() + [LLMDirectPredictor()]
+
     # experiments -----------------------------------------------------------
     print("[V1] held-out step prediction ...")
-    v1 = run_v1(arrays, cfg, theta_true=gt["theta_true"], seed=args.seed)
+    v1 = run_v1(arrays, cfg, theta_true=gt["theta_true"], seed=args.seed,
+                baselines=baselines)
     print("[V2] cold-start (n_keep in 0/5/10/20) ...")
-    v2 = run_v2(arrays, cfg, theta_true=gt["theta_true"], seed=args.seed)
+    v2 = run_v2(arrays, cfg, theta_true=gt["theta_true"], seed=args.seed,
+                baselines=baselines)
     print("[V3] compositional transfer (held-out task types) ...")
-    v3 = run_v3(arrays, cfg, HELDOUT_TASK_TYPES, theta_true=gt["theta_true"])
+    v3 = run_v3(arrays, cfg, HELDOUT_TASK_TYPES, theta_true=gt["theta_true"],
+                baselines=baselines)
 
     all_results = [v1, *v2, v3]
 

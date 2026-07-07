@@ -199,10 +199,12 @@ def _logit(p: float) -> float:
 
 
 def default_baselines() -> list[BaselinePredictor]:
+    from .neural import GRUSequenceBaseline  # here to avoid a cycle
     return [
         GlobalSuccessRate(),
         TaskTypeSuccessRate(),
         LinUCBRidge(),
         ContextualLogistic(),
         EmbeddingMatch(),
+        GRUSequenceBaseline(),
     ]

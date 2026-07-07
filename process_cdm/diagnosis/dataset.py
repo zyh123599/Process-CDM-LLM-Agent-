@@ -35,6 +35,7 @@ class ModelArrays:
     agent_features: np.ndarray  # (A, P) component covariates
     skill_keys: list[str]
     z_keys: list[str]
+    step_text: list[str] | None = None  # raw step text (LLM-direct baseline)
     meta: dict = field(default_factory=dict)
 
     @property
@@ -73,7 +74,7 @@ def build_arrays(trajs: list[Trajectory], agents: list[AgentSpec],
 
     sk_index = {k: i for i, k in enumerate(skill_keys)}
     rows_y, rows_a, rows_t, rows_tt, rows_q = [], [], [], [], []
-    rows_e, rows_z, rows_pf, rows_si = [], [], [], []
+    rows_e, rows_z, rows_pf, rows_si, rows_txt = [], [], [], [], []
     traj_ids, traj_a, traj_tt = [], [], []
 
     emb_dim: int | None = None
@@ -102,6 +103,7 @@ def build_arrays(trajs: list[Trajectory], agents: list[AgentSpec],
             rows_z.append(np.array([float(s.z.get(k, 0.0)) for k in z_keys]))
             rows_pf.append(1.0 if s.prev_failed else 0.0)
             rows_si.append(s.index)
+            rows_txt.append(s.text)
 
     q = np.stack(rows_q)
     qn = q / np.sqrt(np.clip(q.sum(axis=1, keepdims=True), 1.0, None))
@@ -124,4 +126,5 @@ def build_arrays(trajs: list[Trajectory], agents: list[AgentSpec],
         agent_features=agent_feature_matrix(agents),
         skill_keys=skill_keys,
         z_keys=list(z_keys),
+        step_text=rows_txt,
     )
