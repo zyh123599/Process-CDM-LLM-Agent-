@@ -108,6 +108,12 @@ def agent_feature_vector(spec: AgentSpec,
 
 def agent_feature_matrix(specs: Sequence[AgentSpec],
                          backbones: Sequence[str] | None = None) -> np.ndarray:
+    if backbones is None:
+        # grid backbones first (stable indices for the synthetic world's
+        # B_true mapping), then any out-of-grid backbones (e.g. real
+        # tau-bench agents) appended in sorted order
+        extra = sorted({s.backbone for s in specs} - set(BACKBONES))
+        backbones = list(BACKBONES) + extra
     return np.stack([agent_feature_vector(s, backbones) for s in specs])
 
 
