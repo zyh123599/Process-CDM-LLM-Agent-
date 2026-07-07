@@ -190,6 +190,16 @@ class SyntheticWorld:
             "guess": self.cfg.guess,
         }
 
+    # -- outcome model (hook overridden by misspecified variants, P1-1) -------
+    def _step_prob(self, agent_idx: int, q: np.ndarray, qn: np.ndarray,
+                   emb: np.ndarray, z: np.ndarray, prev_failed: bool,
+                   gamma: float) -> float:
+        cfg = self.cfg
+        theta = self.theta_true[agent_idx]
+        b = cfg.b0 + float(self.w_true @ emb) + float(self.v_true @ z)
+        eta = float(qn @ theta) - b + gamma - cfg.cascade_lambda * float(prev_failed)
+        return cfg.guess + (1.0 - cfg.slip - cfg.guess) / (1.0 + np.exp(-eta))
+
     # -- sampling -------------------------------------------------------------
     def _sample_task_steps(self, task_type: str) -> list[str]:
         pool = TASK_TYPES[task_type]
@@ -206,7 +216,6 @@ class SyntheticWorld:
                        traj_id: str) -> Trajectory:
         cfg = self.cfg
         agent = self.agents[agent_idx]
-        theta = self.theta_true[agent_idx]
         gamma = self.rng.normal(0.0, cfg.sigma_gamma)
         seq = self._sample_task_steps(task_type)
 
@@ -225,9 +234,7 @@ class SyntheticWorld:
                 1.0 if (is_tool and self.rng.random() < cfg.p_tool_flaky) else 0.0,
             ])
             z[0] = float(np.clip(z[0], 0.0, 1.0))
-            b = cfg.b0 + float(self.w_true @ emb) + float(self.v_true @ z)
-            eta = float(qn @ theta) - b + gamma - cfg.cascade_lambda * float(prev_failed)
-            p = cfg.guess + (1.0 - cfg.slip - cfg.guess) / (1.0 + np.exp(-eta))
+            p = self._step_prob(agent_idx, q, qn, emb, z, prev_failed, gamma)
             y = float(self.rng.random() < p)
 
             steps.append(Step(

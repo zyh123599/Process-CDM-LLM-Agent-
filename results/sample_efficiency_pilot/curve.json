@@ -1,0 +1,150 @@
+{
+  "preset": "pilot",
+  "seed": 0,
+  "rows": [
+    {
+      "frac": 0.05,
+      "n_train": 159,
+      "method": "process_cdm",
+      "auc": 0.6483146712604078
+    },
+    {
+      "frac": 0.05,
+      "n_train": 159,
+      "method": "gru_sequence",
+      "auc": 0.6029974160206718
+    },
+    {
+      "frac": 0.05,
+      "n_train": 159,
+      "method": "contextual_logistic",
+      "auc": 0.6066436979615274
+    },
+    {
+      "frac": 0.05,
+      "n_train": 159,
+      "method": "embedding_match",
+      "auc": 0.6655010048808498
+    },
+    {
+      "frac": 0.1,
+      "n_train": 319,
+      "method": "process_cdm",
+      "auc": 0.6831180017226528
+    },
+    {
+      "frac": 0.1,
+      "n_train": 319,
+      "method": "gru_sequence",
+      "auc": 0.6036520241171404
+    },
+    {
+      "frac": 0.1,
+      "n_train": 319,
+      "method": "contextual_logistic",
+      "auc": 0.6259718633362044
+    },
+    {
+      "frac": 0.1,
+      "n_train": 319,
+      "method": "embedding_match",
+      "auc": 0.6643812805053115
+    },
+    {
+      "frac": 0.2,
+      "n_train": 637,
+      "method": "process_cdm",
+      "auc": 0.7022739018087856
+    },
+    {
+      "frac": 0.2,
+      "n_train": 637,
+      "method": "gru_sequence",
+      "auc": 0.6397645707723227
+    },
+    {
+      "frac": 0.2,
+      "n_train": 637,
+      "method": "contextual_logistic",
+      "auc": 0.6604938271604938
+    },
+    {
+      "frac": 0.2,
+      "n_train": 637,
+      "method": "embedding_match",
+      "auc": 0.6841343669250646
+    },
+    {
+      "frac": 0.4,
+      "n_train": 1274,
+      "method": "process_cdm",
+      "auc": 0.7023657766293425
+    },
+    {
+      "frac": 0.4,
+      "n_train": 1274,
+      "method": "gru_sequence",
+      "auc": 0.6745621590582832
+    },
+    {
+      "frac": 0.4,
+      "n_train": 1274,
+      "method": "contextual_logistic",
+      "auc": 0.6447372954349698
+    },
+    {
+      "frac": 0.4,
+      "n_train": 1274,
+      "method": "embedding_match",
+      "auc": 0.6570887166236004
+    },
+    {
+      "frac": 0.7,
+      "n_train": 2230,
+      "method": "process_cdm",
+      "auc": 0.7098133792707435
+    },
+    {
+      "frac": 0.7,
+      "n_train": 2230,
+      "method": "gru_sequence",
+      "auc": 0.6874992822279644
+    },
+    {
+      "frac": 0.7,
+      "n_train": 2230,
+      "method": "contextual_logistic",
+      "auc": 0.6538673557278208
+    },
+    {
+      "frac": 0.7,
+      "n_train": 2230,
+      "method": "embedding_match",
+      "auc": 0.6381452770600058
+    },
+    {
+      "frac": 1.0,
+      "n_train": 3186,
+      "method": "process_cdm",
+      "auc": 0.7150961814527707
+    },
+    {
+      "frac": 1.0,
+      "n_train": 3186,
+      "method": "gru_sequence",
+      "auc": 0.6965432098765432
+    },
+    {
+      "frac": 1.0,
+      "n_train": 3186,
+      "method": "contextual_logistic",
+      "auc": 0.6665116279069767
+    },
+    {
+      "frac": 1.0,
+      "n_train": 3186,
+      "method": "embedding_match",
+      "auc": 0.666930806775768
+    }
+  ]
+}
