@@ -9,7 +9,7 @@ collection. It is *not* evidence about real agents.
 - agents: 10 | trajectories: 640 | steps: 4023
 - overall step success rate: 0.463
 - model config: `ModelConfig(use_hierarchy=True, use_agent_covariates=True, use_embedding_items=True, use_env_covariates=True, use_testlet=True, use_cascade=True, use_slip_guess=True, svi_steps=3000, learning_rate=0.02, n_posterior_samples=200, seed=0)`
-- wall time: 50s
+- wall time: 94s
 
 ## Headline: CDM vs strongest baseline (AUC)
 

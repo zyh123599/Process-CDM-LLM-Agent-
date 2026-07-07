@@ -39,8 +39,8 @@ timed "$PY" scripts/run_pilot.py --preset "$PRESET"
 
 for s in $SEEDS; do
   [[ "$s" == "0" ]] && continue   # seed 0 already produced synthetic_$PRESET
-  log "seed stability  (preset=$PRESET, seed=$s -> results/seed_$s)"
-  timed "$PY" scripts/run_pilot.py --preset "$PRESET" --seed "$s" --out "results/seed_$s"
+  log "seed stability  (preset=$PRESET, seed=$s -> results/${PRESET}_seed_$s)"
+  timed "$PY" scripts/run_pilot.py --preset "$PRESET" --seed "$s" --out "results/${PRESET}_seed_$s"
 done
 
 for abl in $ABLATIONS; do
