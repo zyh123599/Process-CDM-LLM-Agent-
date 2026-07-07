@@ -133,9 +133,22 @@ class LinUCBRidge(BaselinePredictor):
 
 
 class EmbeddingMatch(BaselinePredictor):
-    """Per-agent success/failure embedding direction + Platt calibration."""
+    """Per-agent success/failure embedding direction + Platt calibration.
+
+    The per-agent direction is shrunk toward the population direction by
+    sample size, w = m / (m + shrink_m0). Without shrinkage the baseline
+    is non-monotone in data: with 0 rows an agent inherits the
+    well-estimated population direction (V2 n=0 AUC 0.711 on the full
+    synthetic run), but a handful of rows used to *replace* it with a
+    noisy high-dimensional own-direction and AUC collapsed to 0.546 at
+    n=5 (execution doc v2, P0-2 anomaly B). shrink_m0=200 also improves
+    V1 (all-agents-seen) AUC, so the shrinkage strictly strengthens the
+    baseline rather than handicapping it."""
 
     name = "embedding_match"
+
+    def __init__(self, shrink_m0: float = 200.0):
+        self.shrink_m0 = shrink_m0
 
     def fit(self, arrays, train_idx):
         y, a = arrays.y[train_idx], arrays.agent_idx[train_idx]
@@ -146,16 +159,21 @@ class EmbeddingMatch(BaselinePredictor):
         pop_dir = (emb[y == 1].mean(axis=0) if (y == 1).any() else np.zeros(E)) - \
                   (emb[y == 0].mean(axis=0) if (y == 0).any() else np.zeros(E))
         pop_rate = y.mean() if len(y) else 0.5
+        pop_bias = _logit(float(np.clip(pop_rate, 0.02, 0.98)))
         for ai in range(A):
             m = a == ai
             if not m.any():
-                self.dir_[ai], self.bias_[ai] = pop_dir, _logit(pop_rate)
+                self.dir_[ai], self.bias_[ai] = pop_dir, pop_bias
                 continue
             ok, bad = m & (y == 1), m & (y == 0)
             d = (emb[ok].mean(axis=0) if ok.any() else np.zeros(E)) - \
                 (emb[bad].mean(axis=0) if bad.any() else np.zeros(E))
-            self.dir_[ai] = d if np.linalg.norm(d) > 0 else pop_dir
-            self.bias_[ai] = _logit(float(np.clip(y[m].mean(), 0.02, 0.98)))
+            if np.linalg.norm(d) == 0:
+                d = pop_dir
+            w = m.sum() / (m.sum() + self.shrink_m0)
+            self.dir_[ai] = (1.0 - w) * pop_dir + w * d
+            own_bias = _logit(float(np.clip(y[m].mean(), 0.02, 0.98)))
+            self.bias_[ai] = (1.0 - w) * pop_bias + w * own_bias
         score = self._raw(arrays, train_idx)
         self.platt_ = LogisticRegression(max_iter=1000)
         if len(np.unique(y)) < 2:
