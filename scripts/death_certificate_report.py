@@ -199,27 +199,46 @@ def _sample_eff_section(se: dict | None) -> str:
 
 
 def _postmortem(ev, g, se) -> str:
-    pts = []
     l0, l1 = 0.9623, ev["l1_positive_rate"]
-    pts.append(f"1. **τ-bench programmatic step-label information ceiling**: the "
-               f"v1 no-error label saturates at {l0:.3f} positive; the "
-               f"oracle-advance label L1 drops it to {l1:.3f}, and only then "
-               f"do methods spread by {ev['V1']['auc_spread']:.3f} AUC on V1 "
-               f"(Gate A {'passed' if g['A'] else 'FAILED'}). Programmatic "
-               f"labels on this benchmark {'do' if g['A'] else 'do NOT'} yield "
-               f"a discriminable measurement layer.")
-    if g["A"]:
-        pts.append(f"2. **Where the structured model's edge is (not) real**: under "
-                   f"a strong GRU baseline, V1 gap {ev['V1']['gap_vs_best']['point']:+.4f} "
-                   f"(CI_lo {ev['V1']['gap_vs_best']['ci_lo']:+.4f}), V3 gap "
-                   f"{ev['V3']['gap_vs_best']['point']:+.4f} "
-                   f"(CI_lo {ev['V3']['gap_vs_best']['ci_lo']:+.4f}). "
-                   f"Gate B {'passed' if g['B'] else 'FAILED'}.")
+    v1g, v3g = ev["V1"]["gap_vs_best"], ev["V3"]["gap_vs_best"]
+    pts = [
+        f"1. **τ-bench programmatic step-label information ceiling**: the v1 "
+        f"no-error label saturates at {l0:.3f} positive; the oracle-advance "
+        f"label L1 rebalances it to {l1:.3f}, yet the best method still "
+        f"reaches {g['v1_best_auc']:.4f} on V1 (A2 threshold 0.92, "
+        f"{'passed' if g['A'] else 'FAILED'}). The high AUC is therefore NOT "
+        f"a class-imbalance artifact (L1 is balanced) — 'does this step "
+        f"advance the oracle' is decided by shallow trajectory features "
+        f"(position, tool kind, prev_fail) a sequence model reads directly. "
+        f"Programmatic labels on this benchmark do not expose a signal that "
+        f"requires a latent process-skill profile to explain (H1's premise).",
+
+        f"2. **CDM has no predictive edge, and A being moot does not rescue "
+        f"it**: even setting Gate A aside, CDM loses outright — V1 gap "
+        f"{v1g['point']:+.4f} (CI [{v1g['ci_lo']:+.4f},{v1g['ci_hi']:+.4f}], "
+        f"entirely below 0), V3 gap {v3g['point']:+.4f} "
+        f"(CI [{v3g['ci_lo']:+.4f},{v3g['ci_hi']:+.4f}], straddling 0). The "
+        f"hierarchical skill-profile constraints are a handicap, not an "
+        f"advantage, against a free GRU on this shallow real signal.",
+    ]
     if se is not None:
-        pts.append(f"3. **Sample efficiency on real data**: CDM@20% "
-                   f"{se['cdm@20%']:.4f} vs GRU@100% {se['gru@100%']:.4f} — "
-                   f"Gate C {'passed' if g['C'] else 'FAILED'}; the synthetic "
-                   f"~5x-data claim {'holds' if g['C'] else 'does NOT hold'} here.")
+        pts.append(
+            f"3. **The sample-efficiency story inverts on real data**: CDM@20% "
+            f"{se['cdm@20%']:.4f} vs GRU@100% {se['gru@100%']:.4f} — CDM at "
+            f"full data ({se['agg']['1.0']['cdm']:.4f}) still trails GRU at "
+            f"10% data ({se['agg']['0.1']['gru']:.4f}). The synthetic ~5x-data "
+            f"claim does NOT hold; Gate C FAILED. Consistent with the "
+            f"attribution appendix (synthetic gap ~ -0.0125·log(n), r=-0.967, "
+            f"extrapolating to 0 near 28k steps): CDM's synthetic edge was "
+            f"small-sample regularization, which real data volume dissolves.")
+    pts.append(
+        "4. **Methodology lesson for reuse**: synthetic validation under a "
+        "perfectly-specified generator systematically flatters the structured "
+        "model — it recovered a +0.077 edge that collapsed to +0.009 once a "
+        "strong neural baseline was added, then to a deficit on real data. "
+        "Only real trajectories + a strong sequence baseline + pre-registered "
+        "gates falsified it. Any successor should treat 'wins on synthetic "
+        "data it also generated' as near-zero evidence.")
     return "\n".join(pts)
 
 

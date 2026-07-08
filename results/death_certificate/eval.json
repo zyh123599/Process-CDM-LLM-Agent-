@@ -1,0 +1,217 @@
+{
+  "label": "L1",
+  "l1_positive_rate": 0.44123206160308015,
+  "n_steps": 14285,
+  "n_trajs": 1960,
+  "n_agents": 2,
+  "skills": [
+    "env_observation",
+    "error_recovery",
+    "param_construction",
+    "planning",
+    "state_tracking",
+    "tool_selection"
+  ],
+  "V1": {
+    "tag": "V1",
+    "n_test": 2874,
+    "aucs": {
+      "process_cdm": 0.9081076282721481,
+      "gru_sequence": 0.9534659617698695,
+      "contextual_logistic": 0.8148467243998184,
+      "embedding_match": 0.6795149231649341,
+      "global_sr": 0.5005326179156886,
+      "tasktype_sr": 0.6207060146371294,
+      "linucb_ridge": 0.8130767561596275
+    },
+    "best_baseline": "gru_sequence",
+    "gap_vs_best": {
+      "point": -0.04535833349772145,
+      "ci_lo": -0.05497890239697085,
+      "ci_hi": -0.036286866360400745
+    },
+    "meta": {
+      "cdm_best_elbo": 4858.53955078125,
+      "gru": {
+        "grid": [
+          [
+            0.9514,
+            {
+              "hidden": 32,
+              "lr": 0.01,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9513,
+            {
+              "hidden": 16,
+              "lr": 0.01,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9509,
+            {
+              "hidden": 32,
+              "lr": 0.01,
+              "l2": 0.0001
+            }
+          ],
+          [
+            0.9499,
+            {
+              "hidden": 16,
+              "lr": 0.01,
+              "l2": 0.0001
+            }
+          ],
+          [
+            0.9491,
+            {
+              "hidden": 16,
+              "lr": 0.003,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9491,
+            {
+              "hidden": 32,
+              "lr": 0.003,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9489,
+            {
+              "hidden": 32,
+              "lr": 0.003,
+              "l2": 0.0001
+            }
+          ],
+          [
+            0.9453,
+            {
+              "hidden": 16,
+              "lr": 0.003,
+              "l2": 0.0001
+            }
+          ]
+        ],
+        "best_cfg": {
+          "hidden": 32,
+          "lr": 0.01,
+          "l2": 1e-05
+        }
+      }
+    },
+    "auc_spread": 0.45293334385418094
+  },
+  "V3": {
+    "tag": "V3",
+    "n_test": 3619,
+    "aucs": {
+      "process_cdm": 0.8434606088676299,
+      "gru_sequence": 0.8524835565280119,
+      "contextual_logistic": 0.7889625772929693,
+      "embedding_match": 0.5954523252440236,
+      "global_sr": 0.48969920624146546,
+      "tasktype_sr": 0.48969920624146546,
+      "linucb_ridge": 0.7873566603048862
+    },
+    "best_baseline": "gru_sequence",
+    "gap_vs_best": {
+      "point": -0.00902294766038203,
+      "ci_lo": -0.023753205581522947,
+      "ci_hi": 0.0063539201425013596
+    },
+    "meta": {
+      "cdm_best_elbo": 4352.98828125,
+      "gru": {
+        "grid": [
+          [
+            0.9675,
+            {
+              "hidden": 16,
+              "lr": 0.01,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9605,
+            {
+              "hidden": 16,
+              "lr": 0.003,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9599,
+            {
+              "hidden": 16,
+              "lr": 0.01,
+              "l2": 0.0001
+            }
+          ],
+          [
+            0.9596,
+            {
+              "hidden": 32,
+              "lr": 0.01,
+              "l2": 0.0001
+            }
+          ],
+          [
+            0.9593,
+            {
+              "hidden": 32,
+              "lr": 0.003,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9583,
+            {
+              "hidden": 32,
+              "lr": 0.01,
+              "l2": 1e-05
+            }
+          ],
+          [
+            0.9576,
+            {
+              "hidden": 32,
+              "lr": 0.003,
+              "l2": 0.0001
+            }
+          ],
+          [
+            0.9563,
+            {
+              "hidden": 16,
+              "lr": 0.003,
+              "l2": 0.0001
+            }
+          ]
+        ],
+        "best_cfg": {
+          "hidden": 16,
+          "lr": 0.01,
+          "l2": 1e-05
+        }
+      }
+    },
+    "auc_spread": 0.36278435028654643,
+    "heldout_types": [
+      "airline_update",
+      "retail_exchange"
+    ]
+  },
+  "budget": {
+    "cdm_fits": 6,
+    "gru_fits": 22,
+    "note": "LLM-direct excluded: API proxy returns HTTP 403"
+  },
+  "wall_s": 994.0736031532288
+}

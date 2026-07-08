@@ -1,5 +1,17 @@
 # Process-CDM
 
+> ## ⚰️ 项目状态：已归档（2026-07-08，tag `v0.1-archive`）
+>
+> **裁决：DEAD-measurement**（限时死亡判定,见 [`results/death_certificate/death_certificate.md`](results/death_certificate/death_certificate.md)）。
+>
+> 核心结论:在真实 τ-bench 轨迹上,即便把步骤标签从饱和的"无 error"（正例率 0.962）换成信息更密、类别平衡的 oracle-推进标签 L1（正例率 0.441）,强序列基线 GRU 仍达 V1 AUC 0.9535——步骤成败由**浅层轨迹特征**（位置、工具类型、prev_fail）决定,不构成"需要潜在过程技能画像才能解释的结构性信号"（H1 前提证伪）。Process-CDM 在真实数据上**直接输给 GRU**（V1 gap −0.045,CI 全负;V3 −0.009,CI 跨 0）,合成上的"~5× 样本效率优势"在真实数据完全反转（CDM 满数据仍不及 GRU 10% 数据）。
+>
+> 预注册判定门 A/B/C **全部 FAIL**。合成数据（模型完全正确设定的理想上界）上 +0.077 的优势,纳入强神经基线后缩至 +0.0092,证明其本质是小样本正则化效应（`gap~−0.0125·log(n)`,外推 28k 步归零,见 [`results/death_certificate/attribution_101.md`](results/death_certificate/attribution_101.md)）而非结构建模的独立预测价值。
+>
+> 方法论教训:合成自证（在自己生成的数据上取胜）应视为近零证据;唯有真实数据 + 强神经基线 + 预注册判定门能证伪。下方原始设计文档保留作研究记录。
+
+---
+
 **面向 LLM Agent 的过程级认知诊断与画像驱动任务分配**
 Process-CDM: Learning Composable Process-Skill Profiles of LLM Agents from Execution Trajectories for Profile-Driven Task Allocation
 

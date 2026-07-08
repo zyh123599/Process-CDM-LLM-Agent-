@@ -2,3 +2,151 @@
 === [03:34:17] eval (V1/V3, all methods, clustered bootstrap) ===
 [92m03:34:20 - LiteLLM:WARNING[0m: get_model_cost_map.py:264 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.. Falling back to local backup.
 An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[data] 14285 steps, 2 agents, K=6, L1 rate 0.4412
+[V1] cdm=0.9081 best_bl=gru_sequence 0.9535 gap=-0.0454 CI[-0.0550,-0.0363] (522s)
+[V3] cdm=0.8435 best_bl=gru_sequence 0.8525 gap=-0.0090 CI[-0.0238,+0.0064] (467s)
+[done] 994s -> results/death_certificate/eval.json
+
+=== [03:50:56] extract grid-selected GRU config ===
+GRU config: {"hidden": 32, "lr": 0.01, "l2": 1e-05}
+
+=== [03:50:56] sample efficiency (L1, 3 seeds, trajectory subsampling) ===
+[92m03:50:59 - LiteLLM:WARNING[0m: get_model_cost_map.py:264 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.. Falling back to local backup.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+  frac=0.1  seed=0 n=1160   cdm=0.8621 gru=0.9203 (78s)
+  frac=0.1  seed=1 n=1146   cdm=0.8712 gru=0.9029 (109s)
+  frac=0.1  seed=2 n=1150   cdm=0.8356 gru=0.9084 (141s)
+  frac=0.2  seed=0 n=2305   cdm=0.8801 gru=0.9282 (174s)
+  frac=0.2  seed=1 n=2348   cdm=0.8704 gru=0.9198 (208s)
+  frac=0.2  seed=2 n=2347   cdm=0.8639 gru=0.9207 (244s)
+  frac=0.4  seed=0 n=4666   cdm=0.8846 gru=0.9276 (296s)
+  frac=0.4  seed=1 n=4679   cdm=0.8845 gru=0.9374 (332s)
+  frac=0.4  seed=2 n=4538   cdm=0.8844 gru=0.9372 (369s)
+  frac=0.7  seed=0 n=7990   cdm=0.8984 gru=0.9412 (408s)
+  frac=0.7  seed=1 n=7909   cdm=0.8674 gru=0.9447 (450s)
+  frac=0.7  seed=2 n=7994   cdm=0.8987 gru=0.9433 (489s)
+  frac=1.0  seed=0 n=11411  cdm=0.9089 gru=0.9508 (536s)
+  frac=1.0  seed=1 n=11411  cdm=0.8768 gru=0.9493 (574s)
+  frac=1.0  seed=2 n=11411  cdm=0.9081 gru=0.9515 (616s)
+[done] 617s  CDM@20%=0.8715 GRU@100%=0.9505  Gate C FAIL
+
+=== [04:01:20] verdict + report ===
+# DEAD-measurement — Process-CDM death certificate (τ-bench, L1 labels)
+
+> Verdict is the first word above, per the pre-registered gate mapping
+> (`docs/death_certificate_gates.md`). Label rules pre-registered at
+> 2026-07-08T02:50:19+00:00 (`docs/step_label_v2.md`), before any model evaluation.
+
+## 1. Verdict and gates
+
+**DEAD-measurement**
+
+Gate A — signal decompression (all required):
+- **A1** L1 positive rate 0.4412 ∈ [0.25, 0.75] → **PASS**
+- **A2** V1 best-method AUC 0.9535 ≤ 0.92 → **FAIL**
+- **A3** V1 AUC spread (max−min) 0.4529 ≥ 0.02 → **PASS**
+- **Gate A = FAIL**
+
+Gate B — structural advantage (either):
+- **B1** V1 gap -0.0454 ≥ +0.02 AND CI_lo -0.0550 > 0 → **FAIL**
+- **B2** V3 gap -0.0090 ≥ +0.03 AND CI_lo -0.0238 > 0 AND V1→V3 widening (-0.0090 > -0.0454) → **FAIL**
+- **Gate B = FAIL**
+
+Gate C — sample efficiency (the lone survivable selling point):
+- **C1** CDM@20% (0.8715) ≥ GRU@100% (0.9505) − 0.005 → **FAIL**
+- **Gate C = FAIL**
+
+## 2. Label redefinition and distribution
+
+Rules verbatim in `docs/step_label_v2.md` (L1 strict binary, L2 4-level
+ordinal, built only from `info.task.actions` oracle sequences).
+
+| label | positive rate / distribution |
+|---|---|
+| L0 (v1, no-error) | 0.9623 |
+| **L1 (strict binary)** | **0.4412** |
+| L2 (4-level) | {0: 0.038, 1: 0.460, 2: 0.061, 3: 0.441} |
+
+L1 fell inside [0.25, 0.75] on first measurement → the one-time balance
+calibration was NOT used. Data: 14285 steps, 1960
+trajectories, 2 agents, K=6 observed
+skills (env_observation, error_recovery, param_construction, planning, state_tracking, tool_selection).
+
+## 3. All-methods × V1/V3 (L1), clustered bootstrap CIs
+
+Gaps = CDM − best baseline, 95% CI from 1000 trajectory-clustered
+bootstrap resamples (whole trajectories resampled — steps within a
+trajectory are correlated, so naive bootstrap would overstate precision).
+
+### V1 held-out steps (n_test = 2874)
+
+| method | AUC |
+|---|---|
+| gru_sequence (best baseline) | 0.9535 |
+| process_cdm ★CDM | 0.9081 |
+| contextual_logistic | 0.8148 |
+| linucb_ridge | 0.8131 |
+| embedding_match | 0.6795 |
+| tasktype_sr | 0.6207 |
+| global_sr | 0.5005 |
+
+- CDM − best baseline (**gru_sequence**): **-0.0454**
+  95% CI [-0.0550, -0.0363]
+
+### V3 compositional transfer (held-out ['airline_update', 'retail_exchange'], n_test = 3619)
+
+| method | AUC |
+|---|---|
+| gru_sequence (best baseline) | 0.8525 |
+| process_cdm ★CDM | 0.8435 |
+| contextual_logistic | 0.7890 |
+| linucb_ridge | 0.7874 |
+| embedding_match | 0.5955 |
+| global_sr | 0.4897 |
+| tasktype_sr | 0.4897 |
+
+- CDM − best baseline (**gru_sequence**): **-0.0090**
+  95% CI [-0.0238, +0.0064]
+
+## 4. Real-data sample efficiency (L1)
+
+| training steps | CDM AUC | GRU AUC |
+|---|---|---|
+| 1152 (10%) | 0.8563 ± 0.0151 | 0.9105 ± 0.0072 |
+| 2333 (20%) | 0.8715 ± 0.0066 | 0.9229 ± 0.0038 |
+| 4627 (40%) | 0.8845 ± 0.0001 | 0.9341 ± 0.0046 |
+| 7964 (70%) | 0.8882 ± 0.0147 | 0.9431 ± 0.0015 |
+| 11411 (100%) | 0.8979 ± 0.0150 | 0.9505 ± 0.0009 |
+
+CDM@20% = 0.8715, GRU@100% = 0.9505. See `sample_eff.png`.
+
+## 5. What this certificate covers / does not cover
+
+**Covers**: step-level predictive signal and CDM's relative advantage on
+τ-bench, single-scenario, 2-agent, under information-dense programmatic
+labels; the predictive-advantage ceiling (established separately on the
+synthetic 80-agent ideal-specification world: full-preset V1 gap vs the
+GRU-inclusive best baseline +0.0092 ± 0.0028).
+
+**Does NOT cover**: cold-start value (V2) and θ identifiability under a
+10-agent multi-scenario population — untested here (2 agents make the
+ability hierarchy degenerate). Whether pursuing them is worth the
+collection cost is precisely what this verdict decides.
+
+## 6. Post-mortem
+
+1. **τ-bench programmatic step-label information ceiling**: the v1 no-error label saturates at 0.962 positive; the oracle-advance label L1 drops it to 0.441, and only then do methods spread by 0.453 AUC on V1 (Gate A FAILED). Programmatic labels on this benchmark do NOT yield a discriminable measurement layer.
+3. **Sample efficiency on real data**: CDM@20% 0.8715 vs GRU@100% 0.9505 — Gate C FAILED; the synthetic ~5x-data claim does NOT hold here.
+
+## Appendix — fairness budget & environment
+
+- CDM fits: 6 (3 SVI restarts per split, best final ELBO).
+- GRU fits: 22 (8-config grid + 3-seed best-config rerun per split).
+- LLM-direct excluded: API proxy returns HTTP 403.
+- Environment: Python 3.12.7, jax 0.10.2, numpyro 0.21.0, scikit-learn 1.9.0, global seed 0.
+- Eval wall time: 994s.
+
+
+[verdict] DEAD-measurement
+
+=== [04:01:23] ALL DONE ===
