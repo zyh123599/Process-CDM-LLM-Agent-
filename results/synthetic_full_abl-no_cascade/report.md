@@ -9,18 +9,18 @@ collection. It is *not* evidence about real agents.
 - agents: 80 | trajectories: 5120 | steps: 29050
 - overall step success rate: 0.397
 - model config: `ModelConfig(use_hierarchy=True, use_agent_covariates=True, use_embedding_items=True, use_env_covariates=True, use_testlet=True, use_cascade=False, use_slip_guess=True, svi_steps=5000, learning_rate=0.02, n_posterior_samples=200, seed=0)`
-- wall time: 207s
+- wall time: 285s
 
 ## Headline: CDM vs strongest baseline (AUC)
 
 | experiment | process_cdm | best baseline | gap |
 |---|---|---|---|
-| V1_heldout_prediction | 0.7541 | contextual_logistic 0.6513 | +0.1027 |
-| V2_coldstart_n0 | 0.7389 | embedding_match 0.7114 | +0.0275 |
-| V2_coldstart_n5 | 0.7379 | contextual_logistic 0.5972 | +0.1407 |
-| V2_coldstart_n10 | 0.7372 | contextual_logistic 0.6087 | +0.1284 |
-| V2_coldstart_n20 | 0.7380 | contextual_logistic 0.6244 | +0.1136 |
-| V3_compositional_transfer | 0.7423 | contextual_logistic 0.6553 | +0.0869 |
+| V1_heldout_prediction | 0.7541 | gru_sequence 0.7552 | -0.0011 |
+| V2_coldstart_n0 | 0.7389 | gru_sequence 0.7492 | -0.0104 |
+| V2_coldstart_n5 | 0.7379 | gru_sequence 0.7473 | -0.0094 |
+| V2_coldstart_n10 | 0.7372 | gru_sequence 0.7473 | -0.0101 |
+| V2_coldstart_n20 | 0.7380 | gru_sequence 0.7502 | -0.0121 |
+| V3_compositional_transfer | 0.7423 | gru_sequence 0.7546 | -0.0124 |
 
 Pre-registered criterion: CDM ≥ best baseline on V1 with the gap **widening**
 on V2 (cold start) and V3 (unseen task types).
@@ -45,64 +45,70 @@ Cold-start recovery on new agents (V2 fits):
 
 | method | auc | brier | ece | logloss |
 |---|---|---|---|---|
-| process_cdm | **0.7541** | 0.1937 | 0.0141 | 0.5710 |
+| process_cdm | 0.7541 | 0.1937 | 0.0141 | 0.5710 |
 | global_sr | 0.5511 | 0.2370 | 0.0097 | 0.6668 |
 | tasktype_sr | 0.5296 | 0.2422 | 0.0551 | 0.6781 |
 | linucb_ridge | 0.6463 | 0.2254 | 0.0312 | 0.6470 |
 | contextual_logistic | 0.6513 | 0.2236 | 0.0268 | 0.6387 |
-| embedding_match | 0.6367 | 0.2272 | 0.0306 | 0.6459 |
+| embedding_match | 0.6711 | 0.2196 | 0.0280 | 0.6295 |
+| gru_sequence | **0.7552** | 0.1934 | 0.0142 | 0.5710 |
 
 #### V2_coldstart_n0  (n_test = 8577)
 
 | method | auc | brier | ece | logloss |
 |---|---|---|---|---|
-| process_cdm | **0.7389** | 0.1967 | 0.0111 | 0.5783 |
+| process_cdm | 0.7389 | 0.1967 | 0.0111 | 0.5783 |
 | global_sr | 0.5000 | 0.2364 | 0.0232 | 0.6657 |
 | tasktype_sr | 0.5000 | 0.2364 | 0.0232 | 0.6657 |
 | linucb_ridge | 0.6476 | 0.2215 | 0.0155 | 0.6350 |
 | contextual_logistic | 0.6478 | 0.2213 | 0.0128 | 0.6331 |
-| embedding_match | 0.7114 | 0.2161 | 0.0811 | 0.6228 |
+| embedding_match | 0.7114 | 0.2099 | 0.0526 | 0.6085 |
+| gru_sequence | **0.7492** | 0.1936 | 0.0126 | 0.5709 |
 
 #### V2_coldstart_n5  (n_test = 7925)
 
 | method | auc | brier | ece | logloss |
 |---|---|---|---|---|
-| process_cdm | **0.7379** | 0.1976 | 0.0148 | 0.5804 |
+| process_cdm | 0.7379 | 0.1976 | 0.0148 | 0.5804 |
 | global_sr | 0.4936 | 0.2485 | 0.0811 | 0.6949 |
 | tasktype_sr | 0.4943 | 0.2520 | 0.1043 | 0.7031 |
 | linucb_ridge | 0.5749 | 0.2670 | 0.1632 | 0.9651 |
 | contextual_logistic | 0.5972 | 0.2407 | 0.0867 | 0.6816 |
-| embedding_match | 0.5463 | 0.2839 | 0.1895 | 0.8784 |
+| embedding_match | 0.6846 | 0.2146 | 0.0329 | 0.6175 |
+| gru_sequence | **0.7473** | 0.1946 | 0.0107 | 0.5731 |
 
 #### V2_coldstart_n10  (n_test = 7242)
 
 | method | auc | brier | ece | logloss |
 |---|---|---|---|---|
-| process_cdm | **0.7372** | 0.1974 | 0.0128 | 0.5797 |
+| process_cdm | 0.7372 | 0.1974 | 0.0128 | 0.5797 |
 | global_sr | 0.5315 | 0.2393 | 0.0396 | 0.6736 |
 | tasktype_sr | 0.5166 | 0.2497 | 0.0907 | 0.6981 |
 | linucb_ridge | 0.5902 | 0.2533 | 0.1266 | 0.8918 |
 | contextual_logistic | 0.6087 | 0.2369 | 0.0819 | 0.6734 |
-| embedding_match | 0.5941 | 0.2475 | 0.1031 | 0.7365 |
+| embedding_match | 0.6859 | 0.2127 | 0.0160 | 0.6139 |
+| gru_sequence | **0.7473** | 0.1941 | 0.0136 | 0.5715 |
 
 #### V2_coldstart_n20  (n_test = 5838)
 
 | method | auc | brier | ece | logloss |
 |---|---|---|---|---|
-| process_cdm | **0.7380** | 0.1960 | 0.0114 | 0.5769 |
+| process_cdm | 0.7380 | 0.1960 | 0.0114 | 0.5769 |
 | global_sr | 0.5212 | 0.2377 | 0.0549 | 0.6693 |
 | tasktype_sr | 0.5191 | 0.2472 | 0.0939 | 0.6923 |
 | linucb_ridge | 0.6131 | 0.2370 | 0.0761 | 0.7570 |
 | contextual_logistic | 0.6244 | 0.2296 | 0.0563 | 0.6548 |
-| embedding_match | 0.6009 | 0.2383 | 0.0918 | 0.6886 |
+| embedding_match | 0.6679 | 0.2157 | 0.0232 | 0.6225 |
+| gru_sequence | **0.7502** | 0.1923 | 0.0173 | 0.5677 |
 
 #### V3_compositional_transfer  (n_test = 7316)
 
 | method | auc | brier | ece | logloss |
 |---|---|---|---|---|
-| process_cdm | **0.7423** | 0.1971 | 0.0143 | 0.5789 |
+| process_cdm | 0.7423 | 0.1971 | 0.0143 | 0.5789 |
 | global_sr | 0.5388 | 0.2380 | 0.0184 | 0.6690 |
 | tasktype_sr | 0.5388 | 0.2380 | 0.0184 | 0.6690 |
 | linucb_ridge | 0.6504 | 0.2251 | 0.0352 | 0.6565 |
 | contextual_logistic | 0.6553 | 0.2229 | 0.0283 | 0.6374 |
-| embedding_match | 0.6348 | 0.2275 | 0.0259 | 0.6476 |
+| embedding_match | 0.6747 | 0.2185 | 0.0243 | 0.6277 |
+| gru_sequence | **0.7546** | 0.1930 | 0.0157 | 0.5697 |

@@ -66,6 +66,11 @@ def load_runs(results_dir: str) -> list[dict]:
     for path in sorted(glob.glob(os.path.join(results_dir, "*", "metrics.json"))):
         with open(path, encoding="utf-8") as f:
             d = json.load(f)          # json.load tolerates NaN tokens
+        # skip non-sweep artifacts that also write metrics.json but lack the
+        # synthetic-sweep schema (preset + results list), e.g. the real-data
+        # tau-bench pilot (keyed by "dataset") or ad-hoc runs.
+        if "preset" not in d or "results" not in d:
+            continue
         d.setdefault("ablation", "none")
         d["_rows"] = _summarize_run(d)
         d["_path"] = path

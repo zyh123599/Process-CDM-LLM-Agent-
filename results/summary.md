@@ -36,23 +36,23 @@ CDM AUC and gap vs the strongest baseline, aggregated over seeds. A gap that sta
 
 | experiment | CDM AUC (mean ± std) | gap vs best baseline (mean ± std) |
 |---|---|---|
-| V1_heldout_prediction | 0.7279 ± 0.0177 | +0.0768 ± 0.0204 |
-| V2_coldstart_n0 | 0.7221 ± 0.0174 | +0.0536 ± 0.0079 |
-| V2_coldstart_n5 | 0.7210 ± 0.0179 | +0.1115 ± 0.0265 |
-| V2_coldstart_n10 | 0.7219 ± 0.0174 | +0.1001 ± 0.0259 |
-| V2_coldstart_n20 | 0.7219 ± 0.0183 | +0.0884 ± 0.0237 |
-| V3_compositional_transfer | 0.7208 ± 0.0189 | +0.0731 ± 0.0184 |
+| V1_heldout_prediction | 0.7279 ± 0.0177 | +0.0092 ± 0.0028 |
+| V2_coldstart_n0 | 0.7221 ± 0.0174 | +0.0041 ± 0.0032 |
+| V2_coldstart_n5 | 0.7210 ± 0.0179 | +0.0053 ± 0.0029 |
+| V2_coldstart_n10 | 0.7219 ± 0.0174 | +0.0059 ± 0.0022 |
+| V2_coldstart_n20 | 0.7219 ± 0.0183 | +0.0051 ± 0.0014 |
+| V3_compositional_transfer | 0.7208 ± 0.0189 | +0.0056 ± 0.0019 |
 
 ### preset = `pilot`  (seeds [0, 1, 2], n=3)
 
 | experiment | CDM AUC (mean ± std) | gap vs best baseline (mean ± std) |
 |---|---|---|
-| V1_heldout_prediction | 0.6919 ± 0.0177 | +0.0445 ± 0.0109 |
-| V2_coldstart_n0 | 0.6918 ± 0.0105 | +0.0494 ± 0.0031 |
-| V2_coldstart_n5 | 0.6920 ± 0.0154 | +0.0880 ± 0.0144 |
-| V2_coldstart_n10 | 0.6965 ± 0.0107 | +0.0806 ± 0.0134 |
-| V2_coldstart_n20 | 0.6892 ± 0.0068 | +0.0673 ± 0.0048 |
-| V3_compositional_transfer | 0.7013 ± 0.0127 | +0.0653 ± 0.0048 |
+| V1_heldout_prediction | 0.6919 ± 0.0177 | +0.0204 ± 0.0069 |
+| V2_coldstart_n0 | 0.6918 ± 0.0105 | +0.0176 ± 0.0069 |
+| V2_coldstart_n5 | 0.6920 ± 0.0154 | +0.0291 ± 0.0074 |
+| V2_coldstart_n10 | 0.6965 ± 0.0107 | +0.0271 ± 0.0051 |
+| V2_coldstart_n20 | 0.6892 ± 0.0068 | +0.0317 ± 0.0012 |
+| V3_compositional_transfer | 0.7013 ± 0.0127 | +0.0295 ± 0.0096 |
 
 ### preset = `smoke`  (seeds [0], n=1)
 

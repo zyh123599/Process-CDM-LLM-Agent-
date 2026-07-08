@@ -1,0 +1,179 @@
+
+=== [12:08:18] full seed 3 ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 30567 steps (overall success rate 0.440)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=279s  report -> results/full_seed_3/report.md
+
+=== [12:13:03] full seed 4 ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 31282 steps (overall success rate 0.467)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=287s  report -> results/full_seed_4/report.md
+
+=== [12:17:55] full ablation no_testlet ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=259s  report -> results/synthetic_full_abl-no_testlet/report.md
+
+=== [12:22:19] full ablation no_cascade ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=285s  report -> results/synthetic_full_abl-no_cascade/report.md
+
+=== [12:27:10] full ablation no_embedding ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=280s  report -> results/synthetic_full_abl-no_embedding/report.md
+
+=== [12:31:55] full ablation no_env ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=282s  report -> results/synthetic_full_abl-no_env/report.md
+
+=== [12:36:41] full ablation no_covariates ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=284s  report -> results/synthetic_full_abl-no_covariates/report.md
+
+=== [12:41:31] full ablation no_hierarchy ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=282s  report -> results/synthetic_full_abl-no_hierarchy/report.md
+
+=== [12:46:17] full ablation no_slip_guess ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 80 agents x 64 tasks -> 5120 trajectories, 29050 steps (overall success rate 0.397)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=268s  report -> results/synthetic_full_abl-no_slip_guess/report.md
+
+=== [12:50:50] pilot seed 1 ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 10 agents x 64 tasks -> 640 trajectories, 3876 steps (overall success rate 0.455)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=134s  report -> results/pilot_seed_1/report.md
+
+=== [12:53:10] pilot seed 2 ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 10 agents x 64 tasks -> 640 trajectories, 3982 steps (overall success rate 0.467)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=131s  report -> results/pilot_seed_2/report.md
+
+=== [12:55:25] pilot ablation no_testlet ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 10 agents x 64 tasks -> 640 trajectories, 4023 steps (overall success rate 0.463)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=117s  report -> results/synthetic_pilot_abl-no_testlet/report.md
+
+=== [12:57:28] pilot ablation no_cascade ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 10 agents x 64 tasks -> 640 trajectories, 4023 steps (overall success rate 0.463)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=128s  report -> results/synthetic_pilot_abl-no_cascade/report.md
+
+=== [12:59:41] pilot ablation no_embedding ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 10 agents x 64 tasks -> 640 trajectories, 4023 steps (overall success rate 0.463)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=122s  report -> results/synthetic_pilot_abl-no_embedding/report.md
+
+=== [13:01:47] pilot ablation no_hierarchy ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 10 agents x 64 tasks -> 640 trajectories, 4023 steps (overall success rate 0.463)
+[V1] held-out step prediction ...
+[V2] cold-start (n_keep in 0/5/10/20) ...
+[V3] compositional transfer (held-out task types) ...
+[done] wall=118s  report -> results/synthetic_pilot_abl-no_hierarchy/report.md
+
+=== [13:03:50] aggregate ===
+Traceback (most recent call last):
+  File "/mnt/sdb/gm/zyh/Process-CDM-LLM-Agent-/scripts/aggregate_results.py", line 208, in <module>
+    main()
+  File "/mnt/sdb/gm/zyh/Process-CDM-LLM-Agent-/scripts/aggregate_results.py", line 170, in main
+    runs = load_runs(args.results_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb/gm/zyh/Process-CDM-LLM-Agent-/scripts/aggregate_results.py", line 70, in load_runs
+    d["_rows"] = _summarize_run(d)
+                 ^^^^^^^^^^^^^^^^^
+  File "/mnt/sdb/gm/zyh/Process-CDM-LLM-Agent-/scripts/aggregate_results.py", line 51, in _summarize_run
+    for r in run["results"]:
+             ~~~^^^^^^^^^^^
+KeyError: 'results'
+
+=== [13:03:50] sample efficiency (full preset) ===
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[gen] 29050 steps, train 23270, test 5780
+  frac=0.05  process_cdm          auc=0.7345 (52s)
+  frac=0.05  gru_sequence         auc=0.6894 (13s)
+  frac=0.05  contextual_logistic  auc=0.6083 (0s)
+  frac=0.05  embedding_match      auc=0.6890 (0s)
+  frac=0.1   process_cdm          auc=0.7452 (18s)
+  frac=0.1   gru_sequence         auc=0.7173 (10s)
+  frac=0.1   contextual_logistic  auc=0.6146 (1s)
+  frac=0.1   embedding_match      auc=0.6888 (0s)
+  frac=0.2   process_cdm          auc=0.7517 (21s)
+  frac=0.2   gru_sequence         auc=0.7316 (10s)
+  frac=0.2   contextual_logistic  auc=0.6288 (1s)
+  frac=0.2   embedding_match      auc=0.6853 (0s)
+  frac=0.4   process_cdm          auc=0.7574 (21s)
+  frac=0.4   gru_sequence         auc=0.7470 (11s)
+  frac=0.4   contextual_logistic  auc=0.6361 (1s)
+  frac=0.4   embedding_match      auc=0.6787 (0s)
+  frac=0.7   process_cdm          auc=0.7599 (24s)
+  frac=0.7   gru_sequence         auc=0.7528 (11s)
+  frac=0.7   contextual_logistic  auc=0.6470 (1s)
+  frac=0.7   embedding_match      auc=0.6722 (0s)
+  frac=1.0   process_cdm          auc=0.7618 (26s)
+  frac=1.0   gru_sequence         auc=0.7552 (11s)
+  frac=1.0   contextual_logistic  auc=0.6513 (2s)
+  frac=1.0   embedding_match      auc=0.6711 (0s)
+[done] -> results/sample_efficiency_full/curve.{json,md,png}
+
+=== [13:07:54] tau-bench real-data pilot (P1-2) ===
+[92m13:07:57 - LiteLLM:WARNING[0m: get_model_cost_map.py:264 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: Using SOCKS proxy, but the 'socksio' package is not installed. Make sure to install httpx using `pip install httpx[socks]`.. Falling back to local backup.
+An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[convert] gpt-4o-retail.json: 460 trajs, 3274 steps
+[convert] gpt-4o-airline.json: 182 trajs, 1164 steps
+[convert] sonnet-35-new-retail.json: 919 trajs, 7086 steps
+[convert] sonnet-35-new-airline.json: 399 trajs, 2761 steps
+[save] 1960 trajectories -> data/taubench/historical.jsonl
+[arrays] 14285 steps, 2 agents, K=6 observed skills, step success 0.887
+[V1] held-out steps ...
+[V3] held-out task types: ['airline_update', 'retail_exchange']
+[done] wall=206s -> results/taubench_pilot/report.md
+
+=== [13:11:25] ALL DONE ===

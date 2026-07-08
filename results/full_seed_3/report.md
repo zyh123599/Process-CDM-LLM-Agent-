@@ -9,18 +9,18 @@ collection. It is *not* evidence about real agents.
 - agents: 80 | trajectories: 5120 | steps: 30567
 - overall step success rate: 0.440
 - model config: `ModelConfig(use_hierarchy=True, use_agent_covariates=True, use_embedding_items=True, use_env_covariates=True, use_testlet=True, use_cascade=True, use_slip_guess=True, svi_steps=5000, learning_rate=0.02, n_posterior_samples=200, seed=3)`
-- wall time: 209s
+- wall time: 279s
 
 ## Headline: CDM vs strongest baseline (AUC)
 
 | experiment | process_cdm | best baseline | gap |
 |---|---|---|---|
-| V1_heldout_prediction | 0.7208 | contextual_logistic 0.6647 | +0.0560 |
-| V2_coldstart_n0 | 0.7086 | contextual_logistic 0.6570 | +0.0517 |
-| V2_coldstart_n5 | 0.7073 | contextual_logistic 0.6259 | +0.0814 |
-| V2_coldstart_n10 | 0.7056 | contextual_logistic 0.6350 | +0.0707 |
-| V2_coldstart_n20 | 0.7086 | contextual_logistic 0.6402 | +0.0685 |
-| V3_compositional_transfer | 0.7093 | contextual_logistic 0.6546 | +0.0546 |
+| V1_heldout_prediction | 0.7208 | gru_sequence 0.7153 | +0.0055 |
+| V2_coldstart_n0 | 0.7086 | gru_sequence 0.7020 | +0.0066 |
+| V2_coldstart_n5 | 0.7073 | gru_sequence 0.7007 | +0.0066 |
+| V2_coldstart_n10 | 0.7056 | gru_sequence 0.7017 | +0.0040 |
+| V2_coldstart_n20 | 0.7086 | gru_sequence 0.7034 | +0.0052 |
+| V3_compositional_transfer | 0.7093 | gru_sequence 0.7037 | +0.0056 |
 
 Pre-registered criterion: CDM ≥ best baseline on V1 with the gap **widening**
 on V2 (cold start) and V3 (unseen task types).
@@ -50,7 +50,8 @@ Cold-start recovery on new agents (V2 fits):
 | tasktype_sr | 0.5624 | 0.2453 | 0.0481 | 0.6840 |
 | linucb_ridge | 0.6606 | 0.2283 | 0.0302 | 0.6579 |
 | contextual_logistic | 0.6647 | 0.2265 | 0.0241 | 0.6448 |
-| embedding_match | 0.6037 | 0.2390 | 0.0322 | 0.6708 |
+| embedding_match | 0.6257 | 0.2347 | 0.0310 | 0.6618 |
+| gru_sequence | 0.7153 | 0.2117 | 0.0134 | 0.6119 |
 
 #### V2_coldstart_n0  (n_test = 8851)
 
@@ -61,7 +62,8 @@ Cold-start recovery on new agents (V2 fits):
 | tasktype_sr | 0.5000 | 0.2439 | 0.0399 | 0.6808 |
 | linucb_ridge | 0.6569 | 0.2260 | 0.0356 | 0.6432 |
 | contextual_logistic | 0.6570 | 0.2256 | 0.0310 | 0.6423 |
-| embedding_match | 0.6378 | 0.2344 | 0.0646 | 0.6616 |
+| embedding_match | 0.6378 | 0.2315 | 0.0467 | 0.6553 |
+| gru_sequence | 0.7020 | 0.2133 | 0.0159 | 0.6158 |
 
 #### V2_coldstart_n5  (n_test = 8150)
 
@@ -72,7 +74,8 @@ Cold-start recovery on new agents (V2 fits):
 | tasktype_sr | 0.5178 | 0.2565 | 0.0946 | 0.7110 |
 | linucb_ridge | 0.6006 | 0.2618 | 0.1373 | 0.8818 |
 | contextual_logistic | 0.6259 | 0.2379 | 0.0727 | 0.6718 |
-| embedding_match | 0.5525 | 0.2670 | 0.1445 | 0.7501 |
+| embedding_match | 0.6310 | 0.2310 | 0.0340 | 0.6541 |
+| gru_sequence | 0.7007 | 0.2133 | 0.0193 | 0.6155 |
 
 #### V2_coldstart_n10  (n_test = 7415)
 
@@ -83,7 +86,8 @@ Cold-start recovery on new agents (V2 fits):
 | tasktype_sr | 0.5190 | 0.2554 | 0.0998 | 0.7081 |
 | linucb_ridge | 0.6156 | 0.2452 | 0.0919 | 0.7588 |
 | contextual_logistic | 0.6350 | 0.2328 | 0.0540 | 0.6603 |
-| embedding_match | 0.5660 | 0.2505 | 0.0927 | 0.6992 |
+| embedding_match | 0.6272 | 0.2305 | 0.0265 | 0.6529 |
+| gru_sequence | 0.7017 | 0.2129 | 0.0232 | 0.6147 |
 
 #### V2_coldstart_n20  (n_test = 5997)
 
@@ -94,7 +98,8 @@ Cold-start recovery on new agents (V2 fits):
 | tasktype_sr | 0.5193 | 0.2534 | 0.0936 | 0.7041 |
 | linucb_ridge | 0.6292 | 0.2346 | 0.0589 | 0.6796 |
 | contextual_logistic | 0.6402 | 0.2296 | 0.0415 | 0.6523 |
-| embedding_match | 0.5883 | 0.2387 | 0.0503 | 0.6713 |
+| embedding_match | 0.6284 | 0.2295 | 0.0081 | 0.6507 |
+| gru_sequence | 0.7034 | 0.2122 | 0.0209 | 0.6131 |
 
 #### V3_compositional_transfer  (n_test = 7838)
 
@@ -105,4 +110,5 @@ Cold-start recovery on new agents (V2 fits):
 | tasktype_sr | 0.5621 | 0.2464 | 0.0275 | 0.6859 |
 | linucb_ridge | 0.6493 | 0.2344 | 0.0327 | 0.6677 |
 | contextual_logistic | 0.6546 | 0.2323 | 0.0287 | 0.6582 |
-| embedding_match | 0.6051 | 0.2418 | 0.0358 | 0.6771 |
+| embedding_match | 0.6253 | 0.2376 | 0.0340 | 0.6682 |
+| gru_sequence | 0.7037 | 0.2176 | 0.0117 | 0.6250 |
